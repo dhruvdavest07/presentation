@@ -1,0 +1,3377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokenIT - Presentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0B1120;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Presentation Container */
+        .presentation-wrapper {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Slide Container */
+        .slides-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #0B1120;
+        }
+
+        /* Individual Slide */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            transform: scale(0.98);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            background-color: rgba(15, 23, 42, 0.9);
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 1px solid #334155;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 1px solid #475569;
+            color: #CBD5E1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #2DD4BF;
+            border-color: #2DD4BF;
+            color: #0F172A;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: #94A3B8;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .slide-counter .current {
+            color: #2DD4BF;
+            font-weight: 700;
+        }
+
+        /* Keyboard Shortcuts Hint */
+        .shortcuts-hint {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #475569;
+            z-index: 100;
+        }
+
+        .shortcuts-hint kbd {
+            background-color: #1E293B;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            margin: 0 2px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: #2DD4BF;
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Slide 1: Cover */
+        .slide-1 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slide-1 .bg-element {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        .slide-1 .grid-bg {
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            position: absolute;
+            z-index: 0;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+        }
+
+        .slide-1 .circle-1 {
+            width: 600px;
+            height: 600px;
+            border: 2px solid #38BDF8;
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            opacity: 0.05;
+        }
+
+        .slide-1 .circle-2 {
+            width: 400px;
+            height: 400px;
+            border: 2px solid #2DD4BF;
+            border-radius: 50%;
+            bottom: -150px;
+            left: -100px;
+            opacity: 0.05;
+        }
+
+        .slide-1 h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        
+        .slide-1 h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .slide-1 .text-glow {
+            text-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+        }
+
+        .slide-1 .accent-bar {
+            width: 80px;
+            height: 6px;
+            background-color: #2DD4BF;
+            border-radius: 3px;
+            margin: 2rem 0;
+        }
+
+        .slide-1 .feature-pill {
+            background-color: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            color: #94A3B8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .slide-1 .feature-pill i {
+            color: #2DD4BF;
+        }
+
+        .slide-1 .content-wrapper {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .slide-1 .team-section {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .slide-1 .team-member {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #CBD5E1;
+            font-size: 1.1rem;
+        }
+
+        /* Slide 2: Problem vs Solution */
+        .slide-2 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 40px 60px;
+        }
+
+        .slide-2 .bg-grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .slide-2 .header-section {
+            z-index: 10;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .slide-2 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-2 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-2 .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 40px;
+            z-index: 10;
+        }
+
+        .slide-2 .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid #1E293B;
+            padding: 24px;
+            position: relative;
+        }
+
+        .slide-2 .col-problem { border-top: 4px solid #EF4444; }
+        .slide-2 .col-solution { border-top: 4px solid #2DD4BF; }
+
+        .slide-2 .col-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .slide-2 .col-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .slide-2 .text-problem { color: #FCA5A5; }
+        .slide-2 .text-solution { color: #5EEAD4; }
+
+        .slide-2 .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .slide-2 .icon-problem {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .slide-2 .icon-solution {
+            background-color: rgba(45, 212, 191, 0.1);
+            color: #2DD4BF;
+        }
+
+        .slide-2 .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .slide-2 .list-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .slide-2 .item-marker {
+            margin-top: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .slide-2 .marker-problem { background-color: #EF4444; }
+        .slide-2 .marker-solution { background-color: #2DD4BF; }
+
+        .slide-2 .item-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #E2E8F0;
+        }
+
+        .slide-2 .item-content p {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+
+        .slide-2 .footer-note {
+            margin-top: auto;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+            color: #64748B;
+            border-top: 1px solid #1E293B;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Slide 3: System Architecture */
+        .slide-3 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            overflow: hidden;
+        }
+
+        .slide-3 .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .slide-3 .header-section {
+            z-index: 10;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 1rem;
+        }
+
+        .slide-3 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-3 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-3 .content-wrapper {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 2rem;
+        }
+
+        .slide-3 .cards-container {
+            display: flex;
+            gap: 24px;
+            flex: 2;
+        }
+
+        .slide-3 .arch-card {
+            flex: 1;
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide-3 .arch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .slide-3 .card-nft::before { background-color: #38BDF8; }
+        .slide-3 .card-main::before { background-color: #2DD4BF; }
+        .slide-3 .card-shares::before { background-color: #A78BFA; }
+
+        .slide-3 .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+        }
+
+        .slide-3 .icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .slide-3 .card-nft .icon-circle { color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .slide-3 .card-main .icon-circle { color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); }
+        .slide-3 .card-shares .icon-circle { color: #A78BFA; border: 1px solid rgba(167, 139, 250, 0.3); }
+
+        .slide-3 .card-title h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: #F1F5F9;
+        }
+
+        .slide-3 .card-title span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #94A3B8;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        .slide-3 .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .slide-3 .feature-list li {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            line-height: 1.4;
+        }
+
+        .slide-3 .feature-list li i {
+            margin-top: 4px;
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        .slide-3 .stack-section {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.3);
+            border: 1px solid #1E293B;
+            border-radius: 12px;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .slide-3 .stack-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .slide-3 .stack-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .slide-3 .stack-items {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .slide-3 .tech-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #E2E8F0;
+        }
+
+        .slide-3 .tech-pill i { color: #2DD4BF; }
+
+        /* Slide 4: 6-Step Flow */
+        .slide-4 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 50px 20px 50px;
+            overflow: hidden;
+        }
+
+        .slide-4 .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .slide-4 .header-section {
+            z-index: 10;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 0.75rem;
+        }
+
+        .slide-4 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-4 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-4 .timeline-wrapper {
+            z-index: 10;
+            display: flex;
+            flex: 1;
+            position: relative;
+            gap: 30px;
+            padding-bottom: 10px;
+        }
+
+        .slide-4 .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background-color: #1E293B;
+            transform: translateX(-50%);
+            border-right: 2px dashed #334155;
+        }
+
+        .slide-4 .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .slide-4 .step-card {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid #1E293B;
+            border-radius: 10px;
+            padding: 12px 16px;
+            position: relative;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .slide-4 .step-card:last-child { margin-bottom: 0; }
+
+        .slide-4 .step-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #0B1120;
+            border: 3px solid #2DD4BF;
+            top: 24px;
+            z-index: 20;
+        }
+
+        .slide-4 .left-col .step-dot { right: -29px; }
+        .slide-4 .right-col .step-dot { left: -29px; }
+
+        .slide-4 .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .slide-4 .step-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2DD4BF;
+            opacity: 0.8;
+            line-height: 1;
+        }
+
+        .slide-4 .step-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #E2E8F0;
+            margin: 0;
+        }
+
+        .slide-4 .code-snippet {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #94A3B8;
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .slide-4 .step-desc {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            line-height: 1.35;
+            margin: 0;
+        }
+
+        .slide-4 .highlight-accent { color: #38BDF8; }
+
+        .slide-4 .flow-arrow {
+            position: absolute;
+            color: #475569;
+            font-size: 1.2rem;
+            z-index: 15;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Slide 5: Blockchain Structure */
+        .slide-5 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 50px 20px 50px;
+            overflow: hidden;
+        }
+
+        .slide-5 .header-section {
+            z-index: 10;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 0.75rem;
+        }
+
+        .slide-5 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-5 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-5 .content-wrapper {
+            z-index: 10;
+            display: flex;
+            flex: 1;
+            gap: 30px;
+            height: 100%;
+            padding-bottom: 10px;
+        }
+
+        .slide-5 .layers-container {
+            flex: 1.4;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .slide-5 .layer-card {
+            display: flex;
+            align-items: stretch;
+            background-color: rgba(30, 41, 59, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            min-height: 80px;
+            border: 1px solid #1E293B;
+        }
+
+        .slide-5 .layer-indicator {
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0B1120;
+        }
+
+        .slide-5 .layer-4 .layer-indicator { background-color: #38BDF8; }
+        .slide-5 .layer-3 .layer-indicator { background-color: #2DD4BF; }
+        .slide-5 .layer-2 .layer-indicator { background-color: #A78BFA; }
+        .slide-5 .layer-1 .layer-indicator { background-color: #F472B6; }
+
+        .slide-5 .layer-content {
+            flex: 1;
+            padding: 10px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-5 .layer-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #E2E8F0;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slide-5 .layer-desc {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .slide-5 .layer-tech {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #CBD5E1;
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .slide-5 .tech-tag {
+            background-color: rgba(15, 23, 42, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .slide-5 .block-container {
+            flex: 0.9;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-5 .block-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #1E293B;
+        }
+
+        .slide-5 .cube-icon {
+            font-size: 1.5rem;
+            color: #38BDF8;
+        }
+
+        .slide-5 .block-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+
+        .slide-5 .block-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+
+        .slide-5 .block-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background-color: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .slide-5 .item-icon {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .slide-5 .item-content h4 {
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            margin: 0 0 2px 0;
+            font-weight: 600;
+        }
+
+        .slide-5 .item-content p {
+            font-size: 0.8rem;
+            color: #94A3B8;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        /* Slide 6: Smart Contracts */
+        .slide-6 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 50px 20px 50px;
+            overflow: hidden;
+        }
+
+        .slide-6 .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2394A3B8' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .slide-6 .header-section {
+            z-index: 10;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 0.75rem;
+        }
+
+        .slide-6 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-6 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-6 .cards-wrapper {
+            z-index: 10;
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            align-items: stretch;
+            padding-bottom: 10px;
+        }
+
+        .slide-6 .contract-card {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .slide-6 .contract-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .slide-6 .card-sky::before { background-color: #38BDF8; }
+        .slide-6 .card-purple::before { background-color: #A78BFA; }
+        .slide-6 .card-teal::before { background-color: #2DD4BF; }
+
+        .slide-6 .card-header {
+            padding: 16px 18px 12px 18px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            background-color: rgba(15, 23, 42, 0.4);
+        }
+
+        .slide-6 .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .slide-6 .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background-color: #0F172A;
+            border: 1px solid;
+        }
+
+        .slide-6 .card-sky .icon-box { color: #38BDF8; border-color: rgba(56, 189, 248, 0.3); }
+        .slide-6 .card-purple .icon-box { color: #A78BFA; border-color: rgba(167, 139, 250, 0.3); }
+        .slide-6 .card-teal .icon-box { color: #2DD4BF; border-color: rgba(45, 212, 191, 0.3); }
+
+        .slide-6 .standard-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .slide-6 .card-sky .standard-tag { color: #38BDF8; background-color: rgba(56, 189, 248, 0.1); }
+        .slide-6 .card-purple .standard-tag { color: #A78BFA; background-color: rgba(167, 139, 250, 0.1); }
+        .slide-6 .card-teal .standard-tag { color: #2DD4BF; background-color: rgba(45, 212, 191, 0.1); }
+
+        .slide-6 .contract-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+
+        .slide-6 .functions-container {
+            flex: 1;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .slide-6 .function-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slide-6 .func-signature {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .slide-6 .func-signature i {
+            font-size: 0.6rem;
+            opacity: 0.5;
+        }
+
+        .slide-6 .func-desc {
+            font-size: 0.8rem;
+            color: #94A3B8;
+            padding-left: 14px;
+            border-left: 1px solid rgba(148, 163, 184, 0.2);
+            margin-left: 3px;
+            line-height: 1.3;
+        }
+
+        .slide-6 .card-footer {
+            padding: 12px 18px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .slide-6 .events-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #64748B;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .slide-6 .events-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #CBD5E1;
+            line-height: 1.3;
+        }
+
+        /* Slide 7: Technology Stack */
+        .slide-7 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 50px 20px 50px;
+            overflow: hidden;
+        }
+
+        .slide-7 .bg-element {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.1;
+            background-color: #1E293B;
+        }
+
+        .slide-7 .bg-circle-1 {
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 2px solid #334155;
+            background: transparent;
+        }
+
+        .slide-7 .bg-circle-2 {
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 2px solid #334155;
+            background: transparent;
+        }
+
+        .slide-7 .header-section {
+            z-index: 10;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 0.75rem;
+        }
+
+        .slide-7 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-7 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-7 .grid-wrapper {
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 16px;
+            flex: 1;
+            height: 100%;
+            padding-bottom: 10px;
+        }
+
+        .slide-7 .stack-card {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-7 .stack-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .slide-7 .card-contract::before { background-color: #A78BFA; }
+        .slide-7 .card-app::before { background-color: #38BDF8; }
+        .slide-7 .card-token::before { background-color: #2DD4BF; }
+        .slide-7 .card-tools::before { background-color: #F472B6; }
+
+        .slide-7 .card-header {
+            padding: 12px 16px;
+            background-color: rgba(15, 23, 42, 0.4);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-7 .header-icon { font-size: 1.1rem; }
+        .slide-7 .card-contract .header-icon { color: #A78BFA; }
+        .slide-7 .card-app .header-icon { color: #38BDF8; }
+        .slide-7 .card-token .header-icon { color: #2DD4BF; }
+        .slide-7 .card-tools .header-icon { color: #F472B6; }
+
+        .slide-7 .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin: 0;
+        }
+
+        .slide-7 .card-content {
+            padding: 14px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slide-7 .stack-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .slide-7 .bullet-point {
+            margin-top: 6px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .slide-7 .card-contract .bullet-point { background-color: #A78BFA; }
+        .slide-7 .card-app .bullet-point { background-color: #38BDF8; }
+        .slide-7 .card-token .bullet-point { background-color: #2DD4BF; }
+        .slide-7 .card-tools .bullet-point { background-color: #F472B6; }
+
+        .slide-7 .item-text {
+            font-size: 0.88rem;
+            color: #CBD5E1;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .slide-7 .tech-highlight {
+            font-weight: 600;
+            color: #E2E8F0;
+        }
+
+        .slide-7 .version-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #94A3B8;
+            margin-left: 6px;
+        }
+
+        .slide-7 .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #F8FAFC;
+            background-color: #0F172A;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #1E293B;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .slide-7 .cmd-prefix {
+            color: #F472B6;
+            margin-right: 8px;
+            user-select: none;
+        }
+
+        /* Slide 8: Code & Demo */
+        .slide-8 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            overflow: hidden;
+        }
+
+        .slide-8 .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(30, 41, 59, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 41, 59, 0.2) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .slide-8 .header-section {
+            z-index: 10;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 1rem;
+        }
+
+        .slide-8 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-8 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .slide-8 .content-wrapper {
+            z-index: 10;
+            display: flex;
+            gap: 32px;
+            flex: 1;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide-8 .panel {
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-8 .panel-header {
+            padding: 10px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid;
+        }
+
+        .slide-8 .window-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 8px;
+        }
+
+        .slide-8 .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .slide-8 .dot-red { background-color: #EF4444; }
+        .slide-8 .dot-yellow { background-color: #F59E0B; }
+        .slide-8 .dot-green { background-color: #10B981; }
+
+        .slide-8 .code-panel {
+            flex: 1.1;
+            background-color: #0F172A;
+        }
+
+        .slide-8 .code-panel .panel-header {
+            background-color: #1E293B;
+            border-bottom-color: #334155;
+            color: #94A3B8;
+        }
+
+        .slide-8 .code-content {
+            flex: 1;
+            padding: 20px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            color: #E2E8F0;
+            counter-reset: line;
+        }
+
+        .slide-8 .code-line {
+            display: flex;
+            padding: 0 16px;
+        }
+
+        .slide-8 .code-line:hover {
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .slide-8 .line-num {
+            counter-increment: line;
+            color: #475569;
+            width: 24px;
+            text-align: right;
+            margin-right: 16px;
+            user-select: none;
+            font-size: 0.75rem;
+            padding-top: 2px;
+        }
+
+        .slide-8 .kwd { color: #C084FC; }
+        .slide-8 .func { color: #38BDF8; }
+        .slide-8 .type { color: #2DD4BF; }
+        .slide-8 .var { color: #F8FAFC; }
+        .slide-8 .str { color: #A5F3FC; }
+        .slide-8 .num { color: #F472B6; }
+        .slide-8 .cmt { color: #64748B; font-style: italic; }
+        .slide-8 .op { color: #94A3B8; }
+
+        .slide-8 .terminal-panel {
+            flex: 0.9;
+            background-color: #020617;
+        }
+
+        .slide-8 .terminal-panel .panel-header {
+            background-color: #1E293B;
+            border-bottom-color: #334155;
+            color: #94A3B8;
+            justify-content: space-between;
+        }
+
+        .slide-8 .terminal-content {
+            flex: 1;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #CBD5E1;
+            overflow-y: auto;
+        }
+
+        .slide-8 .log-entry {
+            margin-bottom: 12px;
+            border-left: 2px solid transparent;
+            padding-left: 8px;
+        }
+
+        .slide-8 .log-entry.highlight {
+            border-left-color: #2DD4BF;
+            background-color: rgba(45, 212, 191, 0.05);
+        }
+
+        .slide-8 .t-dim { color: #64748B; }
+        .slide-8 .t-green { color: #34D399; }
+        .slide-8 .t-blue { color: #60A5FA; }
+        .slide-8 .t-yellow { color: #FBBF24; }
+        .slide-8 .t-purple { color: #C084FC; }
+        .slide-8 .t-cyan { color: #22D3EE; }
+
+        .slide-8 .block-badge {
+            background-color: #1E293B;
+            color: #94A3B8;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-right: 8px;
+            border: 1px solid #334155;
+        }
+
+        /* Slide 9: Test Results */
+        .slide-9 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .slide-9 .header-section {
+            z-index: 10;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 1rem;
+        }
+
+        .slide-9 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .slide-9 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            margin-top: 0.5rem;
+        }
+
+        .slide-9 .header-meta {
+            font-family: 'JetBrains Mono', monospace;
+            color: #94A3B8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .slide-9 .table-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #0F172A;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .slide-9 .table-header {
+            display: grid;
+            grid-template-columns: 180px 1fr 1fr;
+            background-color: #2DD4BF;
+            padding: 12px 24px;
+        }
+
+        .slide-9 .header-cell {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #0F172A;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .slide-9 .table-body {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-9 .table-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 1fr;
+            padding: 12px 24px;
+            border-bottom: 1px solid #1E293B;
+            align-items: center;
+        }
+
+        .slide-9 .table-row:nth-child(even) {
+            background-color: rgba(30, 41, 59, 0.3);
+        }
+
+        .slide-9 .table-row:last-child { border-bottom: none; }
+
+        .slide-9 .phase-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-9 .phase-number {
+            font-family: 'JetBrains Mono', monospace;
+            color: #94A3B8;
+            font-size: 0.8rem;
+            width: 20px;
+        }
+
+        .slide-9 .phase-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #E2E8F0;
+            font-size: 0.95rem;
+        }
+
+        .slide-9 .input-cell {
+            font-family: 'JetBrains Mono', monospace;
+            color: #CBD5E1;
+            font-size: 0.8rem;
+            padding-right: 20px;
+        }
+
+        .slide-9 .output-cell {
+            font-family: 'Inter', sans-serif;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        .slide-9 .highlight-val { color: #2DD4BF; font-weight: 500; }
+        .slide-9 .highlight-cmd { color: #F472B6; }
+        .slide-9 .highlight-success { color: #34D399; font-weight: 600; }
+
+        .slide-9 .cmd-box {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            display: inline-block;
+        }
+
+        .slide-9 .status-footer {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            padding-right: 12px;
+        }
+
+        .slide-9 .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34D399;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .slide-9 .icon-phase {
+            color: #38BDF8;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Slide 10: Challenges & Solutions */
+        .slide-10 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .slide-10 .header-section {
+            z-index: 10;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #1E293B;
+            padding-bottom: 1rem;
+        }
+
+        .slide-10 .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .slide-10 .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #F8FAFC;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            margin-top: 0.5rem;
+        }
+
+        .slide-10 .header-meta {
+            font-family: 'JetBrains Mono', monospace;
+            color: #EF4444;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .slide-10 .grid-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 20px;
+            padding-bottom: 10px;
+        }
+
+        .slide-10 .challenge-card {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-10 .challenge-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #EF4444;
+        }
+
+        .slide-10 .challenge-card.solved::before {
+            background-color: #2DD4BF;
+        }
+
+        .slide-10 .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .slide-10 .icon-box {
+            width: 36px;
+            height: 36px;
+            background-color: #1E293B;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94A3B8;
+            border: 1px solid #334155;
+            font-size: 0.9rem;
+        }
+
+        .slide-10 .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F8FAFC;
+            margin: 0;
+        }
+
+        .slide-10 .problem-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .slide-10 .p-icon {
+            color: #EF4444;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        .slide-10 .p-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .slide-10 .solution-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: auto;
+            background-color: rgba(45, 212, 191, 0.05);
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        .slide-10 .s-icon {
+            color: #2DD4BF;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        .slide-10 .s-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #E2E8F0;
+            line-height: 1.4;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .slide-10 .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #A5F3FC;
+        }
+
+        /* Slide 11: Thank You */
+        .slide-11 .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0B1120;
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide-11 .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(45, 212, 191, 0.1);
+            z-index: 0;
+        }
+
+        .slide-11 .c1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-color: rgba(45, 212, 191, 0.05); }
+        .slide-11 .c2 { width: 800px; height: 800px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-color: rgba(45, 212, 191, 0.03); }
+        .slide-11 .c3 { width: 1100px; height: 1100px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-color: rgba(56, 189, 248, 0.03); }
+
+        .slide-11 .glow-spot {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background-color: #1E293B;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .slide-11 .content-wrapper {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 40px;
+            max-width: 900px;
+        }
+
+        .slide-11 .brand-section { margin-bottom: 10px; }
+
+        .slide-11 .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #F8FAFC;
+            letter-spacing: -0.02em;
+            margin: 0;
+            line-height: 1.1;
+            text-shadow: 0 0 40px rgba(45, 212, 191, 0.2);
+        }
+
+        .slide-11 .project-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            color: #94A3B8;
+            font-weight: 300;
+            margin-top: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .slide-11 .questions-box { margin: 20px 0; }
+
+        .slide-11 .questions-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            color: #2DD4BF;
+            font-weight: 700;
+            margin: 0;
+            display: inline-block;
+            border-bottom: 2px solid rgba(45, 212, 191, 0.3);
+            padding-bottom: 4px;
+        }
+
+        .slide-11 .github-link-container {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            padding: 16px 32px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-11 .github-icon {
+            font-size: 1.8rem;
+            color: #F8FAFC;
+        }
+
+        .slide-11 .repo-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: #E2E8F0;
+        }
+
+        .slide-11 .repo-path { color: #94A3B8; }
+
+        .slide-11 .footer-info {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .slide-11 .team-list {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .slide-11 .team-member {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #CBD5E1;
+            font-weight: 500;
+        }
+
+        .slide-11 .separator { color: #475569; }
+
+        .slide-11 .course-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #38BDF8;
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 6px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive scaling */
+        @media (max-width: 1320px) {
+            .presentation-wrapper {
+                transform: scale(0.9);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .presentation-wrapper {
+                transform: scale(0.8);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .presentation-wrapper {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-wrapper">
+        <div class="slides-container">
+
+            <!-- Slide 1: Cover -->
+            <div class="slide slide-1 active" data-slide="1">
+                <div class="slide-container">
+                    <div class="grid-bg"></div>
+                    <div class="bg-element circle-1"></div>
+                    <div class="bg-element circle-2"></div>
+                    <div class="content-wrapper">
+                        <div class="flex items-center gap-3 text-slate-400 mb-6 font-mono text-sm uppercase tracking-widest">
+                            <p>CSE542</p>
+                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                            <p>Presentation 2</p>
+                            <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                            <p>Progress Review</p>
+                        </div>
+                        <h1 class="text-8xl font-bold text-white mb-4 text-glow tracking-tight">TokenIT</h1>
+                        <h2 class="text-4xl font-medium text-teal-400 mb-2">Blockchain-Based Real Estate Investment Trust Platform</h2>
+                        <div class="accent-bar"></div>
+                        <div class="mb-10 max-w-2xl">
+                            <p class="text-xl text-slate-300 leading-relaxed">
+                                Transforming illiquid assets into fractionalized digital tokens using Ethereum smart contracts.
+                            </p>
+                        </div>
+                        <div class="flex gap-4 mb-12">
+                            <div class="feature-pill">
+                                <i class="fa-solid fa-cube"></i>
+                                <p>ERC-721 + ERC-20</p>
+                            </div>
+                            <div class="feature-pill">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <p>6-Phase Implementation</p>
+                            </div>
+                            <div class="feature-pill">
+                                <i class="fa-brands fa-react"></i>
+                                <p>React + Vite</p>
+                            </div>
+                            <div class="feature-pill">
+                                <i class="fa-solid fa-flask"></i>
+                                <p>Live Demo Ready</p>
+                            </div>
+                        </div>
+                        <div class="team-section border-t border-slate-700/50 pt-8 w-full justify-center">
+                            <div class="team-member">
+                                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">KD</div>
+                                <p>Kasera Diya</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">DV</div>
+                                <p>Desai Vansh</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">ND</div>
+                                <p>Nasit Dwarkesh</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">DD</div>
+                                <p>Dave Dhruv</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Problem vs Solution -->
+            <div class="slide slide-2" data-slide="2">
+                <div class="slide-container">
+                    <div class="bg-grid-lines"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">01 / Project Recap</p>
+                            <h1 class="section-title">Problem vs Solution</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">Current Landscape</p>
+                        </div>
+                    </div>
+                    <div class="content-wrapper">
+                        <div class="column col-problem">
+                            <div class="col-header">
+                                <div class="icon-box icon-problem">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                                <h2 class="col-title text-problem">The Problem</h2>
+                            </div>
+                            <div class="list-container">
+                                <div class="list-item">
+                                    <div class="item-marker marker-problem"></div>
+                                    <div class="item-content">
+                                        <h4>High Capital Barrier</h4>
+                                        <p>Entire property purchases lock out small investors due to massive upfront costs.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-problem"></div>
+                                    <div class="item-content">
+                                        <h4>Low Liquidity</h4>
+                                        <p>Real estate is notoriously hard to sell quickly or partially when cash is needed.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-problem"></div>
+                                    <div class="item-content">
+                                        <h4>Manual Dividends</h4>
+                                        <p>Rental income distribution is slow, opaque, and prone to human error.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-problem"></div>
+                                    <div class="item-content">
+                                        <h4>No Transparency</h4>
+                                        <p>Ownership history and transaction records are hard to verify or audit publicly.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column col-solution">
+                            <div class="col-header">
+                                <div class="icon-box icon-solution">
+                                    <i class="fa-solid fa-check-double"></i>
+                                </div>
+                                <h2 class="col-title text-solution">TokenIT Solution</h2>
+                            </div>
+                            <div class="list-container">
+                                <div class="list-item">
+                                    <div class="item-marker marker-solution"></div>
+                                    <div class="item-content">
+                                        <h4>ERC-20 Fractional Shares</h4>
+                                        <p>1 share = % ownership. Enables investment from any amount, democratizing access.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-solution"></div>
+                                    <div class="item-content">
+                                        <h4>ERC-721 Property NFT</h4>
+                                        <p>Unique on-chain identity per property ensuring immutable ownership records.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-solution"></div>
+                                    <div class="item-content">
+                                        <h4>Automated Dividend Logic</h4>
+                                        <p><code>claimDividends()</code> automatically distributes rent proportionally by share balance.</p>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-marker marker-solution"></div>
+                                    <div class="item-content">
+                                        <h4>Immutable Blockchain Records</h4>
+                                        <p>All transactions—buy, claim, transfer—are public, permanent, and fully auditable.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-note">
+                        <p>Ethereum blockchain enables: Decentralisation · Immutability · Programmable Automation · Transparent Audit Trail</p>
+                        <div class="footer-tags">
+                            <span style="margin-left: 1.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; color: #CBD5E1;"><i class="fa-solid fa-circle" style="margin-right: 6px; color: #2DD4BF; font-size: 0.7rem;"></i>Trustless</span>
+                            <span style="margin-left: 1.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; color: #CBD5E1;"><i class="fa-solid fa-circle" style="margin-right: 6px; color: #2DD4BF; font-size: 0.7rem;"></i>Secure</span>
+                            <span style="margin-left: 1.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; color: #CBD5E1;"><i class="fa-solid fa-circle" style="margin-right: 6px; color: #2DD4BF; font-size: 0.7rem;"></i>Efficient</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: System Architecture -->
+            <div class="slide slide-3" data-slide="3">
+                <div class="slide-container">
+                    <div class="bg-grid"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">02 / Finalized System Architecture</p>
+                            <h1 class="section-title">Smart Contracts & Integration</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">Core Components</p>
+                        </div>
+                    </div>
+                    <div class="content-wrapper">
+                        <div class="cards-container">
+                            <div class="arch-card card-nft">
+                                <div class="card-header">
+                                    <div class="icon-circle">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>PropertyNFT.sol</h3>
+                                        <span>ERC-721 + Ownable</span>
+                                    </div>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-sky-400"></i>
+                                        <p><strong>Registry:</strong> Unique on-chain identity for each real estate asset.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-sky-400"></i>
+                                        <p><strong>Function:</strong> <code>registerProperty(loc, val)</code> mints NFT to owner.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-sky-400"></i>
+                                        <p><strong>Event:</strong> Emits <code>PropertyRegistered</code> for indexing.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="arch-card card-main">
+                                <div class="card-header">
+                                    <div class="icon-circle">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>TokenIT.sol</h3>
+                                        <span>Main REIT Controller</span>
+                                    </div>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-teal-400"></i>
+                                        <p><strong>Orchestrator:</strong> Owns & manages all property contracts.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-teal-400"></i>
+                                        <p><strong>Factory:</strong> Deploys new <code>PropertyShares</code> on registration.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-teal-400"></i>
+                                        <p><strong>Finance:</strong> Handles pull-payment logic & <code>claimedDividends</code> tracking.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="arch-card card-shares">
+                                <div class="card-header">
+                                    <div class="icon-circle">
+                                        <i class="fa-solid fa-coins"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>PropertyShares.sol</h3>
+                                        <span>ERC-20 Standard</span>
+                                    </div>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-purple-400"></i>
+                                        <p><strong>Fractionalization:</strong> Dynamic deployment per property.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-purple-400"></i>
+                                        <p><strong>Minting:</strong> All shares initially minted to TokenIT contract.</p>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-chevron-right text-purple-400"></i>
+                                        <p><strong>Transparency:</strong> Overridden <code>transfer()</code> emits custom events.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="stack-section">
+                            <div class="stack-group">
+                                <span class="stack-label">Frontend App</span>
+                                <div class="stack-items">
+                                    <div class="tech-pill">
+                                        <i class="fa-brands fa-react"></i>
+                                        <span>React + Vite</span>
+                                    </div>
+                                    <div class="tech-pill">
+                                        <i class="fa-brands fa-css3-alt"></i>
+                                        <span>TailwindCSS</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-px h-12 bg-slate-700"></div>
+                            <div class="stack-group">
+                                <span class="stack-label">Blockchain Interaction</span>
+                                <div class="stack-items">
+                                    <div class="tech-pill">
+                                        <i class="fa-brands fa-ethereum"></i>
+                                        <span>Ethers.js v5</span>
+                                    </div>
+                                    <div class="tech-pill">
+                                        <i class="fa-solid fa-wallet"></i>
+                                        <span>MetaMask</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-px h-12 bg-slate-700"></div>
+                            <div class="stack-group">
+                                <span class="stack-label">Local Network</span>
+                                <div class="stack-items">
+                                    <div class="tech-pill">
+                                        <i class="fa-solid fa-hard-hat"></i>
+                                        <span>Hardhat v2.28.4</span>
+                                    </div>
+                                    <div class="tech-pill">
+                                        <i class="fa-solid fa-network-wired"></i>
+                                        <span>Chain ID 31337</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: 6-Step Flow -->
+            <div class="slide slide-4" data-slide="4">
+                <div class="slide-container">
+                    <div class="bg-grid"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">03 / Logical Design</p>
+                            <h1 class="section-title">6-Step Refined Flow</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">End-to-End Workflow</p>
+                        </div>
+                    </div>
+                    <div class="timeline-wrapper">
+                        <div class="timeline-line"></div>
+                        <i class="fa-solid fa-chevron-down flow-arrow" style="top: 30%;"></i>
+                        <i class="fa-solid fa-chevron-down flow-arrow" style="top: 63%;"></i>
+                        <div class="column left-col">
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">01</span>
+                                    <h3 class="step-title">Admin Registers Property</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">registerAndFractionalizeProperty(...)</p>
+                                </div>
+                                <p class="step-desc">
+                                    Only owner can execute. Deploys new <code>PropertyShares</code> ERC-20 contract. Sets share price = value / totalShares.
+                                </p>
+                            </div>
+                            <div style="flex: 0.2"></div>
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">03</span>
+                                    <h3 class="step-title">Investors Buy Shares</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">buyShares(propertyId, amount)</p>
+                                </div>
+                                <p class="step-desc">
+                                    Payable function. Cost = sharePrice × amount. Excess ETH auto-refunded. Shares transferred from TokenIT to buyer wallet.
+                                </p>
+                            </div>
+                            <div style="flex: 0.2"></div>
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">05</span>
+                                    <h3 class="step-title">Investors Claim Dividends</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">claimDividends(propertyId)</p>
+                                </div>
+                                <p class="step-desc">
+                                    Logic: (shares/totalShares) × rentPool − alreadyClaimed. Follows checks-effects-interactions pattern for re-entrancy safety.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="column right-col">
+                            <div style="flex: 0.2"></div>
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">02</span>
+                                    <h3 class="step-title">NFT Minted + Shares Created</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">PropertyNFT.registerProperty()</p>
+                                </div>
+                                <p class="step-desc">
+                                    ERC-721 NFT minted to admin owner. 1000 ERC-20 shares minted and held by TokenIT contract initially (unsold supply).
+                                </p>
+                            </div>
+                            <div style="flex: 0.2"></div>
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">04</span>
+                                    <h3 class="step-title">Admin Deposits Rental Income</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">depositRent(propertyId)</p>
+                                </div>
+                                <p class="step-desc">
+                                    Payable function. <span class="highlight-accent">msg.value</span> added to property's rentPool. Emits <code>RentDeposited</code> event with new pool total.
+                                </p>
+                            </div>
+                            <div style="flex: 0.2"></div>
+                            <div class="step-card">
+                                <div class="step-dot"></div>
+                                <div class="card-header">
+                                    <span class="step-number">06</span>
+                                    <h3 class="step-title">Share Transfer (P2P)</h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="code-snippet">transferShares(propertyId, to, amount)</p>
+                                </div>
+                                <p class="step-desc">
+                                    Wrapper for ERC-20 <code>approve</code> + <code>transferFrom</code>. Emits <code>SharesTransferred</code>. Recipient gains right to claim future dividends.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Blockchain Structure -->
+            <div class="slide slide-5" data-slide="5">
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">04 / Blockchain Structure</p>
+                            <h1 class="section-title">Architecture Layers & Data</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">System Stack</p>
+                        </div>
+                    </div>
+                    <div class="content-wrapper">
+                        <div class="layers-container">
+                            <div class="layer-card layer-4">
+                                <div class="layer-indicator">
+                                    <span>L4</span>
+                                </div>
+                                <div class="layer-content">
+                                    <div class="layer-title">
+                                        <i class="fa-solid fa-laptop-code text-sky-400"></i>
+                                        <span>Application Layer</span>
+                                    </div>
+                                    <p class="layer-desc">User interface connecting wallet to blockchain node via JSON-RPC.</p>
+                                    <div class="layer-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">Ethers.js v5</span>
+                                        <span class="tech-tag">MetaMask</span>
+                                        <span class="tech-tag">Localhost:8545</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layer-card layer-3">
+                                <div class="layer-indicator">
+                                    <span>L3</span>
+                                </div>
+                                <div class="layer-content">
+                                    <div class="layer-title">
+                                        <i class="fa-solid fa-gears text-teal-400"></i>
+                                        <span>Execution Layer</span>
+                                    </div>
+                                    <p class="layer-desc">EVM environment executing smart contract logic and state transitions.</p>
+                                    <div class="layer-tech">
+                                        <span class="tech-tag">Solidity ^0.8.20</span>
+                                        <span class="tech-tag">TokenIT.sol</span>
+                                        <span class="tech-tag">PropertyShares.sol</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layer-card layer-2">
+                                <div class="layer-indicator">
+                                    <span>L2</span>
+                                </div>
+                                <div class="layer-content">
+                                    <div class="layer-title">
+                                        <i class="fa-solid fa-handshake text-purple-400"></i>
+                                        <span>Consensus Layer</span>
+                                    </div>
+                                    <p class="layer-desc">Validates transaction signatures and prevents double-spending of shares.</p>
+                                    <div class="layer-tech">
+                                        <span class="tech-tag">Hardhat Network</span>
+                                        <span class="tech-tag">Local PoA</span>
+                                        <span class="tech-tag">Chain ID 31337</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layer-card layer-1">
+                                <div class="layer-indicator">
+                                    <span>L1</span>
+                                </div>
+                                <div class="layer-content">
+                                    <div class="layer-title">
+                                        <i class="fa-solid fa-database text-pink-400"></i>
+                                        <span>Data Layer</span>
+                                    </div>
+                                    <p class="layer-desc">Immutable storage of all state variables, mappings, and balances.</p>
+                                    <div class="layer-tech">
+                                        <span class="tech-tag">Property Structs</span>
+                                        <span class="tech-tag">RentPool</span>
+                                        <span class="tech-tag">ERC-20 Balances</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="block-container">
+                            <div class="block-header">
+                                <i class="fa-solid fa-cube cube-icon"></i>
+                                <h2 class="block-title">Block Anatomy</h2>
+                            </div>
+                            <div class="block-list">
+                                <div class="block-item">
+                                    <i class="fa-solid fa-file-signature item-icon"></i>
+                                    <div class="item-content">
+                                        <h4>Transaction Data</h4>
+                                        <p>Function calls: <code>register</code>, <code>buyShares</code>, <code>depositRent</code>, <code>claimDividends</code>.</p>
+                                    </div>
+                                </div>
+                                <div class="block-item">
+                                    <i class="fa-solid fa-coins item-icon"></i>
+                                    <div class="item-content">
+                                        <h4>Token State Changes</h4>
+                                        <p>Updates to ERC-20 balances per investor & <code>claimedDividends[]</code> mappings.</p>
+                                    </div>
+                                </div>
+                                <div class="block-item">
+                                    <i class="fa-solid fa-receipt item-icon"></i>
+                                    <div class="item-content">
+                                        <h4>Gas Receipts</h4>
+                                        <p>Execution cost tracking. E.g., Block 4: 816,916 gas; Block 7: 50,005 gas.</p>
+                                    </div>
+                                </div>
+                                <div class="block-item">
+                                    <i class="fa-solid fa-list-ul item-icon"></i>
+                                    <div class="item-content">
+                                        <h4>Event Logs</h4>
+                                        <p>Indexed events: <code>PropertyFractionalized</code>, <code>RentDeposited</code>, <code>DividendsClaimed</code>.</p>
+                                    </div>
+                                </div>
+                                <div class="block-item">
+                                    <i class="fa-solid fa-circle-info item-icon"></i>
+                                    <div class="item-content">
+                                        <h4>Block Metadata</h4>
+                                        <p>Block number, transaction hash, timestamp—captured in demo output.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Smart Contracts Developed -->
+            <div class="slide slide-6" data-slide="6">
+                <div class="slide-container">
+                    <div class="bg-pattern"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">05 / Smart Contracts Developed</p>
+                            <h1 class="section-title">Core Implementation Details</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">Solidity 0.8.20</p>
+                        </div>
+                    </div>
+                    <div class="cards-wrapper">
+                        <div class="contract-card card-sky">
+                            <div class="card-header">
+                                <div class="header-top">
+                                    <div class="icon-box">
+                                        <i class="fa-solid fa-certificate"></i>
+                                    </div>
+                                    <span class="standard-tag">ERC-721</span>
+                                </div>
+                                <h2 class="contract-name">PropertyNFT.sol</h2>
+                            </div>
+                            <div class="functions-container">
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-code"></i> registerProperty(loc, val)
+                                    </p>
+                                    <p class="func-desc">Mints unique NFT to owner, stores struct data.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-eye"></i> getProperty(id)
+                                    </p>
+                                    <p class="func-desc">Returns struct: location, value, tokenId, exists.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-magnifying-glass"></i> getPropertyByTokenId(id)
+                                    </p>
+                                    <p class="func-desc">Reverse lookup via tokenToProperty mapping.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-list-ol"></i> getTotalProperties()
+                                    </p>
+                                    <p class="func-desc">Returns total count via internal counter.</p>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <p class="events-label">Emits Event</p>
+                                <p class="events-text">PropertyRegistered(id, tokenId, location, value)</p>
+                            </div>
+                        </div>
+                        <div class="contract-card card-purple">
+                            <div class="card-header">
+                                <div class="header-top">
+                                    <div class="icon-box">
+                                        <i class="fa-solid fa-chart-pie"></i>
+                                    </div>
+                                    <span class="standard-tag">ERC-20</span>
+                                </div>
+                                <h2 class="contract-name">PropertyShares.sol</h2>
+                            </div>
+                            <div class="functions-container">
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-play"></i> constructor(...)
+                                    </p>
+                                    <p class="func-desc">Mints ALL shares to TokenIT contract on deploy.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-arrow-right-arrow-left"></i> transfer(to, amount)
+                                    </p>
+                                    <p class="func-desc">Override: emits custom SharesTransferred event.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-file-signature"></i> transferFrom(...)
+                                    </p>
+                                    <p class="func-desc">Override: provides visibility for demo flow.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-percent"></i> getOwnershipPercentage()
+                                    </p>
+                                    <p class="func-desc">Returns basis points (e.g. 2500 = 25.00%).</p>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <p class="events-label">Emits Event</p>
+                                <p class="events-text">SharesTransferred(propertyId, from, to, amount)</p>
+                            </div>
+                        </div>
+                        <div class="contract-card card-teal">
+                            <div class="card-header">
+                                <div class="header-top">
+                                    <div class="icon-box">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <span class="standard-tag">Main REIT</span>
+                                </div>
+                                <h2 class="contract-name">TokenIT.sol</h2>
+                            </div>
+                            <div class="functions-container">
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-rocket"></i> register...Property(...)
+                                    </p>
+                                    <p class="func-desc">Orchestrates NFT minting + Share deployment.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-brands fa-ethereum"></i> buyShares(id, amount)
+                                    </p>
+                                    <p class="func-desc">Payable. Calculates cost, refunds excess ETH.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-sack-dollar"></i> depositRent(id)
+                                    </p>
+                                    <p class="func-desc">Payable. Adds ETH to property's rentPool.</p>
+                                </div>
+                                <div class="function-item">
+                                    <p class="func-signature">
+                                        <i class="fa-solid fa-hand-holding-dollar"></i> claimDividends(id)
+                                    </p>
+                                    <p class="func-desc">Pull-payment model. Re-entrancy safe.</p>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <p class="events-label">Key Events</p>
+                                <p class="events-text">PropertyFractionalized, RentDeposited, DividendsClaimed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Technology Stack -->
+            <div class="slide slide-7" data-slide="7">
+                <div class="slide-container">
+                    <div class="bg-element bg-circle-1"></div>
+                    <div class="bg-element bg-circle-2"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">06 / Technology Stack</p>
+                            <h1 class="section-title">Core Technologies & Tools</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">Full Stack Environment</p>
+                        </div>
+                    </div>
+                    <div class="grid-wrapper">
+                        <div class="stack-card card-contract">
+                            <div class="card-header">
+                                <i class="fa-brands fa-ethereum header-icon"></i>
+                                <h3 class="card-title">Blockchain & Smart Contracts</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">Hardhat Network</span>
+                                        <span class="version-tag">v2.28.4</span>
+                                        <br/>
+                                        Local development environment for compiling, deploying, and testing contracts.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">Solidity</span>
+                                        <span class="version-tag">^0.8.20</span>
+                                        <br/>
+                                        Contract language with optimizer enabled (200 runs) for gas efficiency.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">OpenZeppelin</span>
+                                        <span class="version-tag">v5.0.0</span>
+                                        <br/>
+                                        Secure base implementations for ERC-721, ERC-20, and Ownable controls.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-card card-app">
+                            <div class="card-header">
+                                <i class="fa-solid fa-layer-group header-icon"></i>
+                                <h3 class="card-title">Application Layer</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">React + Vite</span>
+                                        <br/>
+                                        High-performance frontend framework with instant server start and fast HMR.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">TailwindCSS</span>
+                                        <br/>
+                                        Utility-first CSS framework for rapid, responsive UI development.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">Ethers.js</span>
+                                        <span class="version-tag">v5.7.2</span>
+                                        <br/>
+                                        Library for interacting with the Ethereum Blockchain and its ecosystem.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">MetaMask</span>
+                                        <br/>
+                                        Browser extension wallet for transaction signing and account management.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-card card-token">
+                            <div class="card-header">
+                                <i class="fa-solid fa-file-contract header-icon"></i>
+                                <h3 class="card-title">Token Standards & Models</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">ERC-721 (NFT)</span>
+                                        <br/>
+                                        Used for <span class="text-teal-400 font-mono">PropertyNFT</span>. Represents unique identity and metadata of real estate assets.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">ERC-20 (Fungible)</span>
+                                        <br/>
+                                        Used for <span class="text-teal-400 font-mono">PropertyShares</span>. Represents fractional ownership and dividend rights.
+                                    </p>
+                                </div>
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text">
+                                        <span class="tech-highlight">Pull-Payment Model</span>
+                                        <br/>
+                                        Security pattern where investors initiate withdrawal of dividends to prevent DoS attacks.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-card card-tools">
+                            <div class="card-header">
+                                <i class="fa-solid fa-terminal header-icon"></i>
+                                <h3 class="card-title">Dev Tooling & Scripts</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="stack-item">
+                                    <div class="bullet-point"></div>
+                                    <p class="item-text mb-2">Essential commands for the development lifecycle:</p>
+                                </div>
+                                <div class="w-full">
+                                    <p class="code-block"><span class="cmd-prefix">$</span>npm run node <span class="text-gray-500">// Start persistent Hardhat chain</span></p>
+                                    <p class="code-block"><span class="cmd-prefix">$</span>npm run deploy <span class="text-gray-500">// Deploy contracts to localhost</span></p>
+                                    <p class="code-block"><span class="cmd-prefix">$</span>npm run demo <span class="text-gray-500">// Run 6-phase integration test</span></p>
+                                    <p class="code-block"><span class="cmd-prefix">$</span>npm run compile <span class="text-gray-500">// Compile Solidity contracts</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Code & Demo -->
+            <div class="slide slide-8" data-slide="8">
+                <div class="slide-container">
+                    <div class="bg-grid"></div>
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">07 / Code Overview & Live Demo Output</p>
+                            <h1 class="section-title">Smart Contract Logic vs. Execution</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-slate-400 text-sm uppercase tracking-widest font-mono">Integration Test</p>
+                        </div>
+                    </div>
+                    <div class="content-wrapper">
+                        <div class="panel code-panel">
+                            <div class="panel-header">
+                                <div class="flex items-center">
+                                    <div class="window-dots">
+                                        <div class="dot dot-red"></div>
+                                        <div class="dot dot-yellow"></div>
+                                        <div class="dot dot-green"></div>
+                                    </div>
+                                    <span>TokenIT.sol</span>
+                                </div>
+                                <span class="text-xs text-slate-500"><i class="fa-solid fa-lock mr-1"></i>Read-only</span>
+                            </div>
+                            <div class="code-content">
+                                <div class="code-line"><span class="line-num"></span><span><span class="kwd">function</span> <span class="func">claimDividends</span>(<span class="type">uint256</span> <span class="var">propertyId</span>) <span class="kwd">external</span> {</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="cmt">// 1. Retrieve property data from storage</span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">Property</span> <span class="kwd">storage</span> <span class="var">p</span> <span class="op">=</span> <span class="var">properties</span>[<span class="var">propertyId</span>];</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">PropertyShares</span> <span class="var">token</span> <span class="op">=</span> <span class="type">PropertyShares</span>(<span class="var">p</span>.<span class="var">shareToken</span>);</span></div>
+                                <div class="code-line"><span class="line-num"></span><span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="cmt">// 2. Check investor balance</span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">uint256</span> <span class="var">shares</span> <span class="op">=</span> <span class="var">token</span>.<span class="func">balanceOf</span>(<span class="var">msg</span>.<span class="var">sender</span>);</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="func">require</span>(<span class="var">shares</span> <span class="op">&gt;</span> <span class="num">0</span>, <span class="str">"No shares owned"</span>);</span></div>
+                                <div class="code-line"><span class="line-num"></span><span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="cmt">// 3. Calculate Entitlement: (shares * pool) / total</span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">uint256</span> <span class="var">totalEntitlement</span> <span class="op">=</span> (<span class="var">shares</span> <span class="op">*</span> <span class="var">p</span>.<span class="var">rentPool</span>) <span class="op">/</span> <span class="var">p</span>.<span class="var">totalShares</span>;</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">uint256</span> <span class="var">claimed</span> <span class="op">=</span> <span class="var">claimedDividends</span>[<span class="var">propertyId</span>][<span class="var">msg</span>.<span class="var">sender</span>];</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">uint256</span> <span class="var">claimable</span> <span class="op">=</span> <span class="var">totalEntitlement</span> <span class="op">-</span> <span class="var">claimed</span>;</span></div>
+                                <div class="code-line"><span class="line-num"></span><span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="cmt">// 4. Checks-Effects-Interactions (Security)</span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="var">claimedDividends</span>[<span class="var">propertyId</span>][<span class="var">msg</span>.<span class="var">sender</span>] <span class="op">=</span> <span class="var">totalEntitlement</span>;</span></div>
+                                <div class="code-line"><span class="line-num"></span><span> </span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="cmt">// 5. Transfer ETH to investor</span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="type">payable</span>(<span class="var">msg</span>.<span class="var">sender</span>).<span class="func">transfer</span>(<span class="var">claimable</span>);</span></div>
+                                <div class="code-line"><span class="line-num"></span><span></span></div>
+                                <div class="code-line"><span class="line-num"></span><span> <span class="func">emit</span> <span class="type">DividendsClaimed</span>(<span class="var">propertyId</span>, <span class="var">msg</span>.<span class="var">sender</span>, <span class="var">claimable</span>);</span></div>
+                                <div class="code-line"><span class="line-num"></span><span>}</span></div>
+                            </div>
+                        </div>
+                        <div class="panel terminal-panel">
+                            <div class="panel-header">
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-terminal mr-2 text-xs"></i>
+                                    <span>npm run demo</span>
+                                </div>
+                                <span class="text-xs text-green-400">● Running</span>
+                            </div>
+                            <div class="terminal-content">
+                                <div class="log-entry">
+                                    <span class="t-green">✔</span> Contracts deployed to <span class="t-blue">localhost:8545</span><br/>
+                                    <span class="t-dim">TokenIT: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="block-badge">Block 4</span> <span class="t-purple">registerAndFractionalize</span><br/>
+                                    <span class="t-dim">Gas Used: 816,916</span><br/>
+                                    Prop ID: 1 | Shares: 1000 | Price: 0.1 ETH
+                                </div>
+                                <div class="log-entry highlight">
+                                    <span class="block-badge">Block 5</span> <span class="t-cyan">Investor 1 buys shares</span><br/>
+                                    Amount: 200 shares (20%)<br/>
+                                    Paid: <span class="t-yellow">20.0 ETH</span>
+                                </div>
+                                <div class="log-entry highlight">
+                                    <span class="block-badge">Block 6</span> <span class="t-cyan">Investor 2 buys shares</span><br/>
+                                    Amount: 300 shares (30%)<br/>
+                                    Paid: <span class="t-yellow">30.0 ETH</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="block-badge">Block 7</span> <span class="t-purple">depositRent</span><br/>
+                                    <span class="t-dim">Gas Used: 50,005</span><br/>
+                                    Rent Pool: <span class="t-green">+10.0 ETH</span> <span class="t-dim">(Total: 10.0 ETH)</span>
+                                </div>
+                                <div class="log-entry highlight">
+                                    <span class="block-badge">Block 8</span> <span class="t-blue">Investor 1 claims dividends</span><br/>
+                                    Calculation: (200/1000) * 10 ETH = 2.0 ETH<br/>
+                                    <span class="t-green">➜ Received: 2.0 ETH</span> <span class="t-dim">(Gas: 69,140)</span>
+                                </div>
+                                <div class="log-entry highlight">
+                                    <span class="block-badge">Block 9</span> <span class="t-blue">Investor 2 claims dividends</span><br/>
+                                    Calculation: (300/1000) * 10 ETH = 3.0 ETH<br/>
+                                    <span class="t-green">➜ Received: 3.0 ETH</span> <span class="t-dim">(Gas: 69,140)</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="block-badge">Block 11</span> <span class="t-purple">transferShares</span><br/>
+                                    Investor 1 ➜ Investor 3 (50 shares)<br/>
+                                    <span class="t-dim">New Ownership: I1=15%, I2=30%, I3=5%</span>
+                                </div>
+                                <div class="mt-4 border-t border-slate-800 pt-2">
+                                    <span class="t-green">✔ Test Suite Completed Successfully</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Test Results -->
+            <div class="slide slide-9" data-slide="9">
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">08 / Test Results</p>
+                            <h1 class="section-title">Verified Inputs & Outputs</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="header-meta">Integration Phase: Passed</p>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="header-cell">Test Phase</div>
+                            <div class="header-cell">Input / Command</div>
+                            <div class="header-cell">Verified Output / Result</div>
+                        </div>
+                        <div class="table-body">
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">01</span>
+                                    <span class="phase-name">Deploy</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="cmd-box">npm run deploy</span>
+                                </div>
+                                <div class="output-cell">
+                                    <p>PropertyNFT → TokenIT → transferOwnership<br/><span class="highlight-val">TokenIT: 0xe7f17...</span></p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">02</span>
+                                    <span class="phase-name">Fractionalize</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">registerAndFractionalizeProperty</span><br/>('123 Blockchain Ave', 100 ETH, 1000)
+                                </div>
+                                <div class="output-cell">
+                                    <p>Block 4 · Gas 816,916<br/><span class="highlight-success">PropertyFractionalized event emitted</span></p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">03</span>
+                                    <span class="phase-name">Buy Shares</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">buyShares</span>(1, 200) → 20 ETH<br/><span class="highlight-cmd">buyShares</span>(1, 300) → 30 ETH
+                                </div>
+                                <div class="output-cell">
+                                    <p>I1: 200sh (20%) · Block 5<br/>I2: 300sh (30%) · Block 6</p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">04</span>
+                                    <span class="phase-name">Deposit Rent</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">depositRent</span>(1) → 10 ETH payable
+                                </div>
+                                <div class="output-cell">
+                                    <p>rentPool = <span class="highlight-val">10 ETH</span><br/>Block 7 · Gas 50,005</p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">05</span>
+                                    <span class="phase-name">Claim Dividends</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">claimDividends</span>(1) → Investor 1<br/><span class="highlight-cmd">claimDividends</span>(1) → Investor 2
+                                </div>
+                                <div class="output-cell">
+                                    <p>I1 receives <span class="highlight-val">2 ETH</span> (20% of 10)<br/>I2 receives <span class="highlight-val">3 ETH</span> (30% of 10)</p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">06</span>
+                                    <span class="phase-name">Transfer</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">approve</span>(tokenIT, 50)<br/><span class="highlight-cmd">transferShares</span>(1, investor3, 50)
+                                </div>
+                                <div class="output-cell">
+                                    <p>I1: 150sh · I2: 300sh · <span class="highlight-val">I3: 50sh</span><br/>Block 11 confirmed</p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">07</span>
+                                    <span class="phase-name">getPending</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">getPendingDividends</span>(1, investor1)<br/>before and after claim
+                                </div>
+                                <div class="output-cell">
+                                    <p>Before claim: 2 ETH<br/>After claim: <span class="highlight-success">0 ETH ✅</span></p>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="phase-cell">
+                                    <span class="phase-number">08</span>
+                                    <span class="phase-name">getInvestorInfo</span>
+                                </div>
+                                <div class="input-cell">
+                                    <span class="highlight-cmd">getInvestorInfo</span>(1, investor1)<br/>after share transfer
+                                </div>
+                                <div class="output-cell">
+                                    <p>sharesOwned: 150 · pending: 0<br/>ownership: <span class="highlight-val">15.00%</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-footer">
+                        <div class="status-badge">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <p style="margin: 0;">All 8 test phases passed on Hardhat local network</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Challenges & Solutions -->
+            <div class="slide slide-10" data-slide="10">
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div>
+                            <p class="section-label">09 / Challenges Faced & How We Solved Them</p>
+                            <h1 class="section-title">Technical Hurdles & Solutions</h1>
+                        </div>
+                        <div class="text-right">
+                            <p class="header-meta">Debug Report</p>
+                        </div>
+                    </div>
+                    <div class="grid-container">
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-solid fa-file-code"></i></div>
+                                <h3 class="card-title">CommonJS vs ESM Conflict</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">Generated code used import/export syntax but Hardhat requires CommonJS <code>require()</code>.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">Kept <span class="tech-tag">module.exports</span> in config. Removed <code>type:module</code> from package.json.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-solid fa-network-wired"></i></div>
+                                <h3 class="card-title">Ephemeral Hardhat Network</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">Default in-process Hardhat resets on every run; deployed contracts vanish.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">Run <span class="tech-tag">npx hardhat node</span> (persistent). Deploy with <code>--network localhost</code>.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-solid fa-rocket"></i></div>
+                                <h3 class="card-title">Dynamic ERC-20 Deployment</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">PropertyShares deployed dynamically by TokenIT; tracking addresses was complex.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">Stored <code>shareToken</code> address in Property struct. Frontend attaches ABI dynamically.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-solid fa-calculator"></i></div>
+                                <h3 class="card-title">Dividend Precision Loss</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">Solidity integer division truncates fractional Wei for small share counts.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">Documented as demo limitation. Production fix: Multiply by <span class="tech-tag">1e18</span> before division.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-brands fa-ethereum"></i></div>
+                                <h3 class="card-title">MetaMask + Ethers.js v5</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">Frontend uses v5 provider syntax which differs from v6; manual network setup needed.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">Used <span class="tech-tag">Web3Provider(window.ethereum)</span>. Added Localhost RPC manually.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-card solved">
+                            <div class="card-header">
+                                <div class="icon-box"><i class="fa-solid fa-vial"></i></div>
+                                <h3 class="card-title">Test File Empty</h3>
+                            </div>
+                            <div class="problem-section">
+                                <i class="fa-solid fa-xmark p-icon"></i>
+                                <p class="p-text">Formal Mocha/Chai unit tests not yet written in <code>test/ret.test.js</code>.</p>
+                            </div>
+                            <div class="solution-section">
+                                <i class="fa-solid fa-check s-icon"></i>
+                                <p class="s-text">All 8 phases verified via <span class="tech-tag">demo.js</span> integration script. Unit tests planned.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Thank You -->
+            <div class="slide slide-11" data-slide="11">
+                <div class="slide-container">
+                    <div class="bg-circle c1"></div>
+                    <div class="bg-circle c2"></div>
+                    <div class="bg-circle c3"></div>
+                    <div class="glow-spot"></div>
+                    <div class="content-wrapper">
+                        <div class="brand-section">
+                            <h1 class="project-title">TokenIT</h1>
+                            <p class="project-subtitle">Blockchain-Based Real Estate Investment Trust Platform</p>
+                        </div>
+                        <div class="questions-box">
+                            <p class="questions-text">Questions?</p>
+                        </div>
+                        <div class="github-link-container">
+                            <i class="fa-brands fa-github github-icon"></i>
+                            <p class="repo-text">
+                                </span>
+                            </p>
+                        </div>
+                        <div class="footer-info">
+                            <div class="team-list">
+                                <span class="team-member">Kasera Diya</span>
+                                <span class="separator">·</span>
+                                <span class="team-member">Desai Vansh</span>
+                                <span class="separator">·</span>
+                                <span class="team-member">Nasit Dwarkesh</span>
+                                <span class="separator">·</span>
+                                <span class="team-member">Dave Dhruv</span>
+                            </div>
+                            <p class="course-tag">CSE542 — Introduction to Blockchain</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <span class="slide-counter">
+            <span class="current" id="currentSlide">1</span> / <span id="totalSlides">11</span>
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Keyboard Shortcuts Hint -->
+    <div class="shortcuts-hint">
+        <kbd>←</kbd> Previous <kbd>→</kbd> Next <kbd>Home</kbd> First <kbd>End</kbd> Last
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 11;
+
+        function updateSlide() {
+            // Update active slide
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            const activeSlide = document.querySelector(`.slide[data-slide="${currentSlideIndex}"]`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+
+            // Update counter
+            document.getElementById('currentSlide').textContent = currentSlideIndex;
+
+            // Update progress bar
+            const progress = (currentSlideIndex / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 1;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides) {
+                currentSlideIndex++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 1) {
+                currentSlideIndex--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(n) {
+            if (n >= 1 && n <= totalSlides) {
+                currentSlideIndex = n;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(1);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides);
+            } else if (e.key >= '1' && e.key <= '9') {
+                const num = parseInt(e.key);
+                if (num <= totalSlides) {
+                    goToSlide(num);
+                }
+            }
+        });
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
